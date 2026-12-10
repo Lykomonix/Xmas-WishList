@@ -17,7 +17,6 @@ export const userService = {
     },
 
     async createUser(Name) {
-        console.log(typeof Name);
         const res = await fetch(BASE_URL + "user", {
             method: "POST",
             headers: { ...HEADERS, Prefer: "return=representation" },
@@ -28,3 +27,27 @@ export const userService = {
         return data;
     }
 }
+
+export const itemService = {
+    async getItems() {
+        const res = await fetch(BASE_URL + "item", {
+            method: "GET",
+            headers: HEADERS,
+        });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        return data;
+    },
+
+    async updateItem(newItem) {
+        const res = await fetch(BASE_URL + "item", {
+            method: "Post",
+            headers: HEADERS,
+            body: JSON.stringify(newItem)
+        });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        return data;
+    } 
+}
+
