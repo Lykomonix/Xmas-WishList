@@ -39,11 +39,11 @@ export const itemService = {
         return data;
     },
 
-    async updateItem(newItem) {
-        const res = await fetch(BASE_URL + "item", {
-            method: "Post",
-            headers: HEADERS,
-            body: JSON.stringify(newItem)
+    async updateItem(itemId, userId) {
+        const res = await fetch(BASE_URL + "item?id=eq." + encodeURIComponent(itemId), {
+            method: "PATCH",
+            headers: { ...HEADERS, Prefer: "return=representation" },
+            body: JSON.stringify({ user_Id: userId })
         });
         if (!res.ok) throw new Error(res.status);
         const data = await res.json();
