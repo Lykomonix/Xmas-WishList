@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173b32">
+    <link rel="stylesheet" href="./style.css">
     <script type="module" src="./script.js"></script>
     <title>Xmas WishList</title>
     <script>
@@ -17,23 +19,33 @@
     </script>
 </head>
 <body>
-    <header>
-        <h1>Xmas WishList</h1>
+    <header class="masthead">
+        <p class="eyebrow">Le plaisir d’offrir</p>
+        <h1>La liste de Noël</h1>
+        <p class="intro">Les envies de chacun, réunies au même endroit.</p>
     </header>
-    <section id="userManagement">
-        <div>
-            Qui es-tu ?
-            <select name="whoami" id="whoami"></select>
-        </div>
-        <div>
-            Vous n'êtes pas dans la liste ?
-            <input type="text" id="newUser" />
-            <button id="addUserButton">Ajouter</button>
-        </div>
-    </section>
-    <hr>
-    <section id="itemList">
-    </section>
+    <main>
+        <section id="userManagement" aria-label="Gestion des participants">
+            <div class="user-select">
+                <label for="whoami">Je suis…</label>
+                <select name="whoami" id="whoami"></select>
+            </div>
+            <div class="user-add">
+                <label for="newUser">Nouveau dans la liste ?</label>
+                <div class="add-controls">
+                    <input type="text" id="newUser" placeholder="Ton prénom">
+                    <button id="addUserButton" type="button">Ajouter</button>
+                </div>
+            </div>
+        </section>
+        <section class="wishes" aria-labelledby="wishesTitle">
+            <div class="section-heading">
+                <p class="eyebrow">À découvrir</p>
+                <h2 id="wishesTitle">Les idées cadeaux</h2>
+            </div>
+            <section id="itemList" aria-label="Liste des idées cadeaux"></section>
+        </section>
+    </main>
 </body>
 
 </html>
